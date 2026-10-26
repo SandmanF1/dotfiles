@@ -1,0 +1,28 @@
+[Added Associations]
+application/json=micro.desktop;
+application/pdf=onlyoffice-desktopeditors.desktop;
+application/x-docbook+xml=micro.desktop;
+application/x-yaml=micro.desktop;
+text/markdown=micro.desktop;
+text/plain=micro.desktop;
+text/x-cmake=micro.desktop;
+x-scheme-handler/http=brave-browser.desktop;
+x-scheme-handler/https=brave-browser.desktop;
+x-scheme-handler/antigravity=antigravity.desktop;
+
+[Default Applications]
+application/json=micro.desktop;
+application/pdf=onlyoffice-desktopeditors.desktop;
+application/x-docbook+xml=micro.desktop;
+application/x-yaml=micro.desktop;
+text/markdown=micro.desktop;
+text/plain=micro.desktop;
+text/x-cmake=micro.desktop;
+x-scheme-handler/http=brave-browser.desktop
+x-scheme-handler/https=brave-browser.desktop
+text/html=brave-browser.desktop
+x-scheme-handler/about=brave-browser.desktop
+x-scheme-handler/unknown=brave-browser.desktop
+x-scheme-handler/mailto=brave-browser.desktop
+x-scheme-handler/webcal=brave-browser.desktop
+x-scheme-handler/antigravity=antigravity.desktop

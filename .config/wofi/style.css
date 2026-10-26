@@ -1,0 +1,60 @@
+/* Dracula-ish + cyan accent */
+window {
+  margin: 0px;
+  border: 2px solid #35d7ff; /* cyan */
+  border-radius: 14px;
+  background-color: rgba(15, 16, 24, 0.96);
+  font-family: "FiraCode Nerd Font", "Fira Code", monospace;
+  font-size: 14px;
+}
+
+#outer-box {
+  padding: 14px;
+}
+
+#input {
+  margin: 0 0 12px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(53, 215, 255, 0.35);
+  background-color: rgba(30, 32, 46, 0.85);
+  color: #f8f8f2;
+}
+
+#input:focus {
+  border: 1px solid rgba(53, 215, 255, 0.9);
+  box-shadow: 0 0 0 2px rgba(53, 215, 255, 0.20);
+}
+
+#inner-box {
+  background-color: transparent;
+}
+
+#scroll {
+  margin: 0px;
+}
+
+#entry {
+  padding: 10px 10px;
+  border-radius: 12px;
+  background-color: transparent;
+  color: #cdd6f4;
+}
+
+#entry image {
+  margin-right: 10px;
+}
+
+#entry:selected {
+  background-color: rgba(53, 215, 255, 0.14);
+  border: 1px solid rgba(53, 215, 255, 0.45);
+  color: #f8f8f2;
+}
+
+#text {
+  color: inherit;
+}
+
+#text:selected {
+  color: #f8f8f2;
+}

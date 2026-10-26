@@ -1,0 +1,12 @@
+show=drun
+allow_images=true
+gtk_dark=true
+insensitive=true
+matching=fuzzy
+
+prompt=Buscar...
+width=520
+height=360
+
+# Opcional (útil): evita que se “recorte” raro
+term=kitty
