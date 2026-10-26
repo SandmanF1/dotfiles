@@ -1,5 +1,8 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
+scan_timeout = 120
+command_timeout = 1000
+
 format = """
 [](color_orange)\
 $os\
