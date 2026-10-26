@@ -6,6 +6,7 @@
   "modules-left": [
     "hyprland/workspaces",
     "tray",
+    "idle_inhibitor",
     "custom/lock",
     "custom/reboot",
     "custom/power"
@@ -13,13 +14,11 @@
   "modules-center": ["hyprland/window"],
   "modules-right": [
     "network",
-    "battery",
     "bluetooth",
     "pulseaudio",
-    "backlight",
     "custom/temperature",
-    "memory",
-    "cpu",
+    "custom/memory",
+    "custom/cpu",
     "clock"
   ],
   "hyprland/workspaces": {
@@ -42,10 +41,20 @@
       "icon-size": 18
   },
   "custom/lock": {
-  "format": "<span color='#00FFFF'>  </span>",
-  "on-click": "hyprlock",
-  "tooltip": true,
-  "tooltip-format": "Bloquear"
+    "format": "<span color='#00FFFF'>  </span>",
+    "on-click": "hyprlock",
+    "tooltip": true,
+    "tooltip-format": "Bloquear"
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "<span color='#FFA500'> 󰅶 </span>",
+      "deactivated": "<span color='#707070'> 󰅶 </span>"
+    },
+    "tooltip": true,
+    "tooltip-format-activated": "Cafeína: Activada (pantalla despierta)",
+    "tooltip-format-deactivated": "Cafeína: Desactivada"
   },
   "custom/reboot": {
     "format": "<span color='#FFD700'>  </span>",
@@ -61,23 +70,12 @@
   },
   "network": {
     "format-wifi": "<span color='#00FFFF'> 󰤨 </span>{essid} ",
-    "format-ethernet": "<span color='#7FFF00'> 󰈁 </span>Wired ",
+    "format-ethernet": "<span color='#7FFF00'> 󰈁 </span>Cable ",
     "tooltip-format": "<span color='#FF1493'> 󰅧 </span>{bandwidthUpBytes}  <span color='#00BFFF'> 󰅢 </span>{bandwidthDownBytes}",
-    "format-linked": "<span color='#FFA500'> 󱘖 </span>{ifname} (No IP) ",
-    "format-disconnected": "<span color='#FF4040'>  </span>Disconnected ",
+    "format-linked": "<span color='#FFA500'> 󱘖 </span>{ifname} (Sin IP) ",
+    "format-disconnected": "<span color='#FF4040'>  </span>Desconectado ",
     "format-alt": "<span color='#00FFFF'> 󰤨 </span>{signalStrength}% ",
     "interval": 1
-  },
-  "battery": {
-    "states": {
-      "warning": 30,
-      "critical": 15
-    },
-    "format": "<span color='#28CD41'> {icon} </span>{capacity}% ",
-    "format-charging": " 󱐋{capacity}%",
-	  "interval": 1,
-    "format-icons": ["󰂎", "󰁼", "󰁿", "󰂁", "󰁹"],
-    "tooltip": true
   },
   "pulseaudio": {
     "format": "<span color='#00FF7F'>{icon}</span>{volume}% ",
@@ -96,56 +94,72 @@
       ]
     },
     "on-click-right": "pavucontrol -t 3",
-    "on-click": "pactl -- set-sink-mute 0 toggle",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "tooltip": true,
-    "tooltip-format": "Volúmen: {volume}%"
+    "tooltip-format": "Volumen: {volume}%"
   },
   "custom/temperature": {
-    "exec": "sensors | awk '/^Package id 0:/ {print int($4)}'",
+    "exec": "~/.config/waybar/scripts/temperature.sh",
+    "return-type": "json",
     "format": "<span color='#FFA500'> </span>{}°C ",
     "interval": 5,
-    "tooltip": true,
-    "tooltip-format": "当前 CPU 温度: {}°C"
+    "tooltip": true
   },
-  "memory": {
-    "format": "<span color='#8A2BE2'>  </span>{used:0.1f}G/{total:0.1f}G ",
-    "on-click":"kitty -e btop -c $HOME/.config/btop/btop-mem.conf -p 1",
-    "tooltip": true,
-    "tooltip-format": "En Uso: {used:0.2f}G/{total:0.2f}G"
+  "custom/memory": {
+    "exec": "~/.config/waybar/scripts/memory.sh",
+    "return-type": "json",
+    "format": "<span color='#8A2BE2'>  </span>{} ",
+    "interval": 2,
+    "on-click": "kitty -e btop -c $HOME/.config/btop/btop-mem.conf -p 1",
+    "tooltip": true
   },
-  "cpu": {
-    "format": "<span color='#FF9F0A'>  </span>{usage}% ",
+  "custom/cpu": {
+    "exec": "~/.config/waybar/scripts/cpu.sh",
+    "return-type": "json",
+    "format": "<span color='#FF9F0A'>  </span>{}% ",
+    "interval": 2,
+    "on-click": "kitty -e btop -p 0",
     "tooltip": true
   },
   "clock": {
     "interval": 1,
     "timezone": "America/Guayaquil",
+    "locale": "es_EC.UTF-8",
     "format": "<span color='#BF00FF'>  </span>{:%H:%M} ",
+    "format-alt": "<span color='#BF00FF'>  </span>{:L%A, %d de %B de %Y} ",
     "tooltip": true,
-    "tooltip-format": "{:%A %d de %B de %Y}"
+    "tooltip-format": "{:L%A, %d de %B de %Y}\n\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "iso8601": true,
+      "format": {
+        "months": "<span color='#ffead3'><b>{}</b></span>",
+        "days": "<span color='#ecc6d9'><b>{}</b></span>",
+        "weeks": "<span color='#99ffdd'><b>S{}</b></span>",
+        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+        "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
   },
   "tray": {
     "icon-size": 17,
     "spacing": 6
   },
-  "backlight": {
-    "device": "intel_backlight",
-    "format": "<span color='#FFD700'>{icon}</span>{percent}% ",
-    "tooltip": true,
-    "tooltip-format": "当前屏幕亮度: {percent}%",
-    "format-icons": [
-      "<span color='#696969'> 󰃞 </span>",  // 暗 - 深灰
-      "<span color='#A9A9A9'> 󰃝 </span>",  // 中 - 灰
-      "<span color='#FFFF66'> 󰃟 </span>",  // 亮 - 柠檬黄
-      "<span color='#FFD700'> 󰃠 </span>"   // 最亮 - 金色
-    ]
-  },
   "bluetooth": {
     "format": "<span color='#00BFFF'>  </span>{status} ",
+    "format-disabled": "<span color='#00BFFF'>  </span>Desactivado ",
     "format-connected": "<span color='#00BFFF'>  </span>{device_alias} ",
     "format-connected-battery": "<span color='#00BFFF'>  </span>{device_alias}{device_battery_percentage}% ",
-    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} conectado(s)",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} conectado(s)\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
     "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%"
   }

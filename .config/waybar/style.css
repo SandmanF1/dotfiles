@@ -1,4 +1,4 @@
-/* 全局设置 */
+/* Configuración global */
 * {
   font-family: "CaskaydiaCove Nerd Font", "Font Awesome 7 Free", "Font Awesome 7 Free Solid";
   font-weight: bold;
@@ -6,7 +6,7 @@
   color: #dcdfe1;
 }
 
-/* 透明 Waybar 背景 */
+/* Fondo transparente de Waybar */
 #waybar {
   background-color: rgba(0, 0, 0, 0);
   border: none;
@@ -38,8 +38,7 @@
   border-width: 0px;
 }
 
-#network,
-#custom-lock{
+#network {
   background-color: rgba(15,27,53,0.9);
   margin-top: 6px; /* 与屏幕顶部留出距离 */
   margin-left: 6px;
@@ -49,13 +48,27 @@
   border-width: 0px;
 }
 
+#idle_inhibitor {
+  background-color: rgba(15,27,53,0.9);
+  margin-top: 6px; /* 与屏幕顶部留出距离 */
+  margin-left: 6px;
+  padding: 4px 2px 4px 6px; /* Centrado exacto: alinea la base con la base del candado y botón de apagado */
+  border-radius: 20px 0 0 20px;
+  border: none;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+#custom-lock,
 #custom-reboot,
 #bluetooth,
 #battery,
 #pulseaudio,
 #backlight,
 #custom-temperature,
+#custom-memory,
 #memory,
+#custom-cpu,
 #cpu{
   background-color: rgba(15,27,53,0.9);
   margin-top: 6px; /* 与屏幕顶部留出距离 */
@@ -64,7 +77,7 @@
   border-width: 0px;
 }
 
-#custpm-temperature.critical,
+#custom-temperature.critical,
 #pulseaudio.muted {
   color: #FF0000;
   padding-top: 0;
@@ -78,9 +91,12 @@
 #battery:hover,
 #pulseaudio:hover,
 #custom-temperature:hover,
+#custom-memory:hover,
 #memory:hover,
+#custom-cpu:hover,
 #cpu:hover,
 #clock:hover,
+#idle_inhibitor:hover,
 #custom-lock:hover,
 #custom-reboot:hover,
 #custom-power:hover,
@@ -94,7 +110,7 @@
   color: #61afef;
   box-shadow: inherit;
   text-shadow:none;
-  font-size: 20;
+  font-size: 20px;
 }
 
 #workspaces button:hover{
@@ -113,7 +129,7 @@
 }
 
  #workspaces button.active label {
- font-size:19;
+ font-size:19px;
  color: #61afef;
  }
 
@@ -130,7 +146,7 @@
 }
 
 #workspaces button label{ 
-	font-size:13;
+	font-size:13px;
 }
 
 #window {

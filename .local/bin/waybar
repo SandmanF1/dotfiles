@@ -1,0 +1,9 @@
+#!/bin/bash
+# Wrapper transparent para compatibilidad de Waybar con Hyprland Lua IPC
+COMPAT_LIB="/home/sandman/.config/waybar/compat/libhyprcompat.so"
+
+if [ -f "$COMPAT_LIB" ]; then
+    export LD_PRELOAD="$COMPAT_LIB${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+
+exec /usr/bin/waybar "$@"
