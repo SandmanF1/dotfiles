@@ -50,7 +50,7 @@ hl.config({
             inactive_border = "rgba(595959aa)",
         },
         resize_on_border = false,
-        allow_tearing    = true,
+        allow_tearing    = false,
         layout           = "dwindle",
     },
 
@@ -84,7 +84,7 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
-        vrr                     = 1,
+        vrr                     = 2,
     },
 
     input = {
